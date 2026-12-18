@@ -8,5 +8,5 @@ data class FileMetadata(
     val originalFilename: String,
     val contentType: String?,
     val size: Long,
-    val uploadedAt: Instant
+    val uploadedAt: Instant,
 )

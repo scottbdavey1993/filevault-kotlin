@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class FilevaultApplication
 
 fun main(args: Array<String>) {
-	runApplication<FilevaultApplication>(*args)
+    runApplication<FilevaultApplication>(*args)
 }
