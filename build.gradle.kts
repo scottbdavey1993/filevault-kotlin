@@ -9,6 +9,8 @@ plugins {
     jacoco
     id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("dev.detekt") version "2.0.0-alpha.7"
+
+    id("org.sonarqube") version "7.6.0.18749"
 }
 
 group = "com.weaponofchoice"
@@ -67,4 +69,11 @@ kotlin {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+sonar {
+    properties {
+        property("sonar.projectKey", "scottbdavey1993_filevault-kotlin")
+        property("sonar.organization", "scottbdavey1993")
+    }
 }
