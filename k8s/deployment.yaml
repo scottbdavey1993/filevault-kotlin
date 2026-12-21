@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: filevault
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: filevault
+  template:
+    metadata:
+      labels:
+        app: filevault
+    spec:
+      containers:
+        - name: filevault
+          image: europe-west2-docker.pkg.dev/neon-camp-518010-a5/filevault-images/filevault:v2
+          ports:
+            - containerPort: 8080

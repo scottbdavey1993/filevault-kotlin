@@ -46,3 +46,30 @@ jobs:
         run: ./gradlew sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  gcp-auth-test:
+    name: Test GCP authentication
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: neon-camp-518010-a5
+          workload_identity_provider: projects/451213715040/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: github-actions-deployer@neon-camp-518010-a5.iam.gserviceaccount.com
+
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Verify authentication
+        run: gcloud projects describe neon-camp-518010-a5
