@@ -40,3 +40,4 @@ out/
 .kotlin
 
 /terraform-state-exercise
+/uploads

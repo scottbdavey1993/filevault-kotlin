@@ -50,10 +50,6 @@ configure<JacocoPluginExtension> {
     toolVersion = "0.8.15"
 }
 
-configure<org.gradle.testing.jacoco.plugins.JacocoPluginExtension> {
-    toolVersion = "0.8.15"
-}
-
 tasks.test {
     finalizedBy("jacocoTestReport")
 }

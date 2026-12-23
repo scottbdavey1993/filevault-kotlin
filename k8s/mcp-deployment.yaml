@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: filevault-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: filevault-mcp
+  template:
+    metadata:
+      labels:
+        app: filevault-mcp
+    spec:
+      containers:
+        - name: filevault-mcp
+          image: europe-west2-docker.pkg.dev/neon-camp-518010-a5/filevault-images/filevault-mcp:v2
+          ports:
+            - containerPort: 8081
+          env:
+            - name: FILEVAULT_API_URL
+              value: "http://filevault:8080"
